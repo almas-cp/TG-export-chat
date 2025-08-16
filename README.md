@@ -1,0 +1,127 @@
+# CLI Telegram Client
+
+A powerful command-line interface for Telegram that allows you to export chat messages from any chat, group, or channel you have access to.
+
+## Features
+
+- 🚀 **Easy Setup** - Interactive setup wizard for Telegram API credentials
+- 💬 **Chat Export** - Export messages from any chat, group, or channel
+- 🎨 **Rich Interface** - Beautiful CLI with colors, tables, and progress bars
+- 📱 **Session Management** - Persistent authentication sessions
+- 🔒 **Secure** - Local credential storage with gitignore protection
+- 📊 **Flexible Export** - Choose message count and get timestamped exports
+
+## Prerequisites
+
+- Python 3.7+
+- Telegram account
+- Telegram API credentials (API ID and API Hash)
+
+## Installation
+
+1. Clone this repository:
+```bash
+git clone <your-repo-url>
+cd <repo-name>
+```
+
+2. Install required dependencies:
+```bash
+pip install telethon rich
+```
+
+3. Get your Telegram API credentials:
+   - Go to [https://my.telegram.org/apps](https://my.telegram.org/apps)
+   - Log in with your Telegram account
+   - Create a new application
+   - Note down your `API ID` and `API Hash`
+
+## Usage
+
+Run the application:
+```bash
+python script.py
+```
+
+### First Run Setup
+
+On your first run, the application will guide you through:
+1. Entering your API ID and API Hash
+2. Phone number verification
+3. Telegram verification code entry
+
+Your credentials are securely stored locally and won't be asked again.
+
+### Exporting Chats
+
+1. Select "Export Chat" from the main menu
+2. Choose from your available chats, groups, and channels
+3. Specify how many messages to export (default: 100)
+4. Wait for the export to complete
+
+Exported files are saved as `chat_export_[CHAT_NAME]_[TIMESTAMP].txt`
+
+## Output Format
+
+Exported chat files include:
+- Chat metadata (name, type, export date)
+- Message count
+- Chronologically ordered messages with timestamps and sender names
+
+Example:
+```
+Chat Export: My Group Chat (Supergroup)
+Export Date: 2025-08-16 15:39:23
+Total Messages: 423
+================================================================================
+
+[2025-07-31 12:59:39] John Doe: Hello everyone!
+[2025-07-31 13:01:30] Jane Smith: How's everyone doing?
+```
+
+## File Structure
+
+```
+├── script.py              # Main application
+├── .auth                  # API credentials (auto-generated)
+├── telegram_session.session # Telegram session (auto-generated)
+├── chat_export_*.txt      # Exported chat files
+└── .gitignore            # Protects sensitive files
+```
+
+## Security Notes
+
+- Your API credentials are stored locally in `.auth`
+- Session files are stored as `.session` files
+- All sensitive files are automatically ignored by git
+- Never share your `.auth` or `.session` files
+
+## Troubleshooting
+
+### Authentication Issues
+- Ensure your API ID and API Hash are correct
+- Check that your phone number includes the country code
+- Verify the verification code is entered correctly
+
+### Export Issues
+- Make sure you have access to the chat you're trying to export
+- Some channels may restrict message history access
+- Large exports may take time - be patient
+
+### Dependencies
+If you encounter import errors:
+```bash
+pip install --upgrade telethon rich
+```
+
+## Contributing
+
+Feel free to submit issues, feature requests, or pull requests to improve this tool.
+
+## License
+
+This project is open source. Please ensure you comply with Telegram's Terms of Service when using this tool.
+
+## Disclaimer
+
+This tool is for personal use and data backup purposes. Always respect privacy and terms of service of the platforms you're accessing.
