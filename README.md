@@ -1,4 +1,4 @@
-# CLI Telegram Client
+# TG Export Chat
 
 A powerful command-line interface for Telegram that allows you to export chat messages from any chat, group, or channel you have access to.
 
@@ -21,8 +21,8 @@ A powerful command-line interface for Telegram that allows you to export chat me
 
 1. Clone this repository:
 ```bash
-git clone <your-repo-url>
-cd <repo-name>
+git clone https://github.com/almas-cp/TG-export-chat.git
+cd TG-export-chat
 ```
 
 2. Install required dependencies:
@@ -116,11 +116,21 @@ pip install --upgrade telethon rich
 
 ## Contributing
 
-Feel free to submit issues, feature requests, or pull requests to improve this tool.
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ## License
 
 This project is open source. Please ensure you comply with Telegram's Terms of Service when using this tool.
+
+## Support
+
+If you find this project helpful, please give it a ⭐ on GitHub!
 
 ## Disclaimer
 
