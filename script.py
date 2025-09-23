@@ -124,9 +124,9 @@ class TelegramCLI:
         
         return dialogs
     
-    def display_chats(self, dialogs: List[tuple]) -> None:
+    def display_chats(self, dialogs: List[tuple], title: str = "Available Chats") -> None:
         """Display chats in a formatted table"""
-        table = Table(title="Available Chats")
+        table = Table(title=title)
         table.add_column("Index", style="cyan", no_wrap=True)
         table.add_column("Name", style="green")
         table.add_column("Type", style="yellow")
@@ -136,38 +136,82 @@ class TelegramCLI:
         
         console.print(table)
     
+    def filter_chats(self, dialogs: List[tuple], search_term: str) -> List[tuple]:
+        """Filter chats based on search term"""
+        if not search_term.strip():
+            return dialogs
+        
+        search_term = search_term.lower()
+        filtered = []
+        
+        for dialog in dialogs:
+            chat_id, name, chat_type, entity = dialog
+            if (search_term in name.lower() or 
+                search_term in chat_type.lower()):
+                filtered.append(dialog)
+        
+        return filtered
+    
     async def export_chat(self) -> None:
         """Export chat messages"""
         console.print(Panel.fit("[bold blue]Chat Export[/bold blue]", title="Export"))
         
         # Get dialogs
         with console.status("[bold green]Loading chats..."):
-            dialogs = await self.get_dialogs()
+            all_dialogs = await self.get_dialogs()
         
-        if not dialogs:
+        if not all_dialogs:
             console.print("[red]No chats found![/red]")
             return
         
-        # Display chats
-        self.display_chats(dialogs)
-        
-        # Chat selection
+        # Search/Filter functionality
+        dialogs = all_dialogs
         while True:
-            try:
-                chat_index = IntPrompt.ask(
-                    f"Select chat (1-{len(dialogs)})", 
-                    default=1
-                ) - 1
-                
-                if 0 <= chat_index < len(dialogs):
-                    break
-                else:
-                    console.print("[red]Invalid selection![/red]")
-            except KeyboardInterrupt:
+            # Display current chats
+            if dialogs == all_dialogs:
+                self.display_chats(dialogs, f"Available Chats ({len(dialogs)} total)")
+            else:
+                self.display_chats(dialogs, f"Filtered Chats ({len(dialogs)} of {len(all_dialogs)})")
+            
+            console.print("\n[cyan]Options:[/cyan]")
+            console.print("• Enter chat number to select")
+            console.print("• Type 's' to search/filter chats")
+            console.print("• Type 'r' to reset filter")
+            console.print("• Type 'q' to quit")
+            
+            user_input = Prompt.ask("\nYour choice").strip()
+            
+            if user_input.lower() == 'q':
                 return
+            elif user_input.lower() == 's':
+                search_term = Prompt.ask("Enter search term (name or type)")
+                filtered_dialogs = self.filter_chats(all_dialogs, search_term)
+                
+                if not filtered_dialogs:
+                    console.print("[yellow]No chats match your search. Try again.[/yellow]")
+                    Prompt.ask("Press Enter to continue...")
+                else:
+                    dialogs = filtered_dialogs
+                continue
+            elif user_input.lower() == 'r':
+                dialogs = all_dialogs
+                console.print("[green]Filter reset - showing all chats[/green]")
+                continue
+            else:
+                # Try to parse as chat selection
+                try:
+                    chat_index = int(user_input) - 1
+                    if 0 <= chat_index < len(dialogs):
+                        break
+                    else:
+                        console.print(f"[red]Invalid selection! Please enter 1-{len(dialogs)}[/red]")
+                except ValueError:
+                    console.print("[red]Invalid input! Enter a number, 's', 'r', or 'q'[/red]")
         
         selected_chat = dialogs[chat_index]
         chat_id, chat_name, chat_type, entity = selected_chat
+        
+        console.print(f"\n[green]✓ Selected: {chat_name} ({chat_type})[/green]")
         
         # Message count
         message_count = IntPrompt.ask(
