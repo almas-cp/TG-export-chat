@@ -213,11 +213,29 @@ class TelegramCLI:
         
         console.print(f"\n[green]✓ Selected: {chat_name} ({chat_type})[/green]")
         
-        # Message count
-        message_count = IntPrompt.ask(
-            "Number of messages to export", 
-            default=100
-        )
+        # Message count selection
+        console.print("\n[cyan]Export Options:[/cyan]")
+        console.print("• Enter a number for specific message count")
+        console.print("• Type 'all' to export ALL messages (may take time)")
+        
+        while True:
+            user_input = Prompt.ask("Number of messages to export (or 'all')", default="100")
+            
+            if user_input.lower() == 'all':
+                message_count = None  # None means all messages
+                console.print("[yellow]⚠️  Exporting ALL messages - this may take a while for large chats![/yellow]")
+                if not Confirm.ask("Continue with full export?"):
+                    continue
+                break
+            else:
+                try:
+                    message_count = int(user_input)
+                    if message_count > 0:
+                        break
+                    else:
+                        console.print("[red]Please enter a positive number or 'all'[/red]")
+                except ValueError:
+                    console.print("[red]Please enter a valid number or 'all'[/red]")
         
         # Export messages
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -229,7 +247,10 @@ class TelegramCLI:
                 TextColumn("[progress.description]{task.description}"),
                 console=console,
             ) as progress:
-                task = progress.add_task(f"Exporting {message_count} messages...", total=None)
+                if message_count is None:
+                    task = progress.add_task("Exporting ALL messages...", total=None)
+                else:
+                    task = progress.add_task(f"Exporting {message_count} messages...", total=None)
                 
                 messages = []
                 async for message in self.client.iter_messages(entity, limit=message_count):
@@ -266,7 +287,10 @@ class TelegramCLI:
                 
                 progress.update(task, completed=True)
             
-            console.print(f"[green]✓ Exported {len(messages)} messages to '{filename}'[/green]")
+            if message_count is None:
+                console.print(f"[green]✓ Exported ALL {len(messages)} messages to '{filename}'[/green]")
+            else:
+                console.print(f"[green]✓ Exported {len(messages)} messages to '{filename}'[/green]")
             
         except Exception as e:
             console.print(f"[red]Export failed: {e}[/red]")

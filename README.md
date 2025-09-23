@@ -10,7 +10,8 @@ A powerful command-line interface for Telegram that allows you to export chat me
 - 🎨 **Rich Interface** - Beautiful CLI with colors, tables, and progress bars
 - 📱 **Session Management** - Persistent authentication sessions
 - 🔒 **Secure** - Local credential storage with gitignore protection
-- 📊 **Flexible Export** - Choose message count and get timestamped exports
+- 📊 **Flexible Export** - Choose specific message count or export ALL messages
+- ⚡ **Complete Backup** - Full chat history export with progress tracking
 
 ## Prerequisites
 
@@ -62,7 +63,9 @@ Your credentials are securely stored locally and won't be asked again.
    - Type `r` to reset filters and show all chats
    - Type `q` to quit
 4. Select a chat by entering its number
-5. Specify how many messages to export (default: 100)
+5. **Choose export size**:
+   - Enter a specific number (e.g., 100, 500, 1000)
+   - Type `all` to export the complete chat history
 6. Wait for the export to complete
 
 Exported files are saved as `chat_export_[CHAT_NAME]_[TIMESTAMP].txt`
@@ -118,6 +121,7 @@ Total Messages: 423
 - Make sure you have access to the chat you're trying to export
 - Some channels may restrict message history access
 - Large exports may take time - be patient
+- **Full exports** (`all` option) can take significant time for large chats with thousands of messages
 
 ### Dependencies
 If you encounter import errors:
