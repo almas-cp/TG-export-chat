@@ -128,11 +128,12 @@ class TelegramCLI:
         """Display chats in a formatted table"""
         table = Table(title=title)
         table.add_column("Index", style="cyan", no_wrap=True)
+        table.add_column("Chat ID", style="magenta", no_wrap=True)
         table.add_column("Name", style="green")
         table.add_column("Type", style="yellow")
         
         for i, (chat_id, name, chat_type, entity) in enumerate(dialogs, 1):
-            table.add_row(str(i), name[:50], chat_type)
+            table.add_row(str(i), str(chat_id), name[:50], chat_type)
         
         console.print(table)
     
